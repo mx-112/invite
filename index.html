@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>یه سوال دارم ازت 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFF6F4;
+    --card: #FFFFFF;
+    --pink-1: #FFE1E9;
+    --pink-2: #FF8FAE;
+    --magenta: #FF3E7F;
+    --magenta-deep: #E62E68;
+    --plum: #3A1F2B;
+    --muted: #93727C;
+    --gold: #E8B34D;
+    --line: #FBDCE3;
+    --radius: 28px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 90% at 50% -10%, var(--pink-1) 0%, var(--bg) 55%);
+    font-family:'Vazirmatn', sans-serif;
+    color: var(--plum);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+  }
+  #ambient{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .float-heart{
+    position:absolute; bottom:-10%; font-size: var(--s,22px);
+    opacity:.35; color: var(--pink-2);
+    animation: rise linear infinite;
+    animation-duration: var(--d,14s);
+    left: var(--x,50%);
+    filter: drop-shadow(0 2px 6px rgba(255,62,127,.15));
+  }
+  @keyframes rise{
+    0%{ transform: translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.4; }
+    90%{ opacity:.25; }
+    100%{ transform: translateY(-115vh) rotate(25deg); opacity:0; }
+  }
+  .stage{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:420px;
+    padding: 28px 18px 40px;
+  }
+  .progress{
+    display:flex;
+    justify-content:center;
+    gap:9px;
+    margin-bottom:22px;
+  }
+  .dot{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--line);
+    transition: all .45s cubic-bezier(.4,0,.2,1);
+    position:relative;
+  }
+  .dot.active{ width:26px; border-radius:6px; background: linear-gradient(90deg,var(--magenta),var(--pink-2)); }
+  .dot.done{ background: var(--magenta); }
+  .dot.done::after{
+    content:"♥"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:7px; color:#fff; line-height:1;
+  }
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 38px 26px 30px;
+    box-shadow: 0 20px 50px -18px rgba(230,46,104,.28), 0 2px 8px rgba(58,31,43,.04);
+    border: 1px solid #FFECF1;
+    position:relative;
+    overflow:hidden;
+    min-height: 380px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:-60px; right:-60px; width:160px; height:160px; border-radius:50%;
+    background: radial-gradient(circle, var(--pink-1) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .step{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    flex:1;
+    animation: enter .5s cubic-bezier(.16,1,.3,1);
+  }
+  .step.active{ display:flex; }
+  @keyframes enter{
+    from{ opacity:0; transform: translateY(16px) scale(.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .emoji-badge{
+    font-size:44px;
+    margin-bottom:14px;
+    animation: pop .6s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop{
+    0%{ transform: scale(0) rotate(-15deg); opacity:0; }
+    100%{ transform: scale(1) rotate(0); opacity:1; }
+  }
+  h1{
+    font-size: 21px;
+    font-weight:800;
+    margin: 0 0 8px;
+    line-height:1.55;
+    letter-spacing:-.2px;
+  }
+  .sub{
+    font-size:13.5px;
+    color: var(--muted);
+    font-weight:500;
+    line-height:1.8;
+    margin:0 0 26px;
+    max-width: 280px;
+  }
+  .btn-row{
+    display:flex;
+    gap:12px;
+    width:100%;
+    margin-top:auto;
+    position:relative;
+    justify-content:center;
+  }
+  button{
+    font-family:inherit;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary{
+    flex:1;
+    max-width:220px;
+    padding:15px 18px;
+    border-radius:16px;
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-deep));
+    color:#fff;
+    font-size:15px;
+    box-shadow: 0 10px 22px -8px rgba(230,46,104,.55);
+    transition: transform .15s ease, box-shadow .15s ease;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn-primary:active{ transform: scale(.96); }
+  .btn-ghost{
+    padding:15px 18px;
+    border-radius:16px;
+    background: #FFF1F5;
+    color: var(--muted);
+    font-size:14px;
+    transition: transform .18s ease;
+    position:relative;
+  }
+  #noBtn{ position:relative; }
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    width:100%;
+    margin-bottom:22px;
+  }
+  .opt{
+    border:1.5px solid var(--line);
+    background:#FFFBFC;
+    border-radius:16px;
+    padding:16px 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:7px;
+    font-size:13.5px;
+    font-weight:600;
+    color: var(--plum);
+    transition: all .2s ease;
+  }
+  .opt span.ic{ font-size:24px; }
+  .opt.selected{
+    border-color: var(--magenta);
+    background: linear-gradient(160deg,#FFF0F5,#FFE4EC);
+    box-shadow: 0 8px 18px -10px rgba(230,46,104,.4);
+    transform: translateY(-2px);
+  }
+  .cal{
+    width:100%;
+    margin-bottom:20px;
+  }
+  .cal-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13.5px; font-weight:700; color:var(--plum); margin-bottom:12px;
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:6px;
+  }
+  .cal-dow{ font-size:10.5px; color:var(--muted); font-weight:600; text-align:center; padding-bottom:4px;}
+  .cal-day{
+    aspect-ratio:1;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:600; color:var(--plum);
+    border-radius:10px;
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .cal-day:hover{ background:#FFF1F5; }
+  .cal-day.picked{
+    background: linear-gradient(135deg,var(--magenta),var(--magenta-deep));
+    color:#fff;
+    box-shadow: 0 6px 14px -6px rgba(230,46,104,.6);
+  }
+  .cal-day.empty{ visibility:hidden; }
+  .time-row{
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:6px;
+  }
+  .chip{
+    padding:9px 14px; border-radius:100px; font-size:12.5px; font-weight:600;
+    border:1.5px solid var(--line); background:#FFFBFC; color:var(--plum);
+    transition: all .18s ease;
+  }
+  .chip.selected{
+    background: var(--plum); border-color:var(--plum); color:#fff;
+  }
+  .summary{
+    width:100%;
+    background: linear-gradient(160deg,#FFF3F7,#FFE9F0);
+    border-radius:18px;
+    padding:16px 16px;
+    margin: 4px 0 22px;
+    text-align:right;
+  }
+  .summary-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; padding:7px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .summary-row:last-child{ border-bottom:none; }
+  .summary-row .k{ color:var(--muted); font-weight:600; }
+  .summary-row .v{ font-weight:700; color:var(--plum); }
+  canvas#confetti{
+    position:fixed; inset:0; z-index:5; pointer-events:none;
+  }
+  footer.hint{
+    text-align:center; margin-top:16px; font-size:11px; color:#C9A3AE; font-weight:500;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .float-heart, .step, .emoji-badge{ animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="ambient"></div>
+<canvas id="confetti"></canvas>
+<div class="stage">
+  <div class="progress" id="progress"></div>
+  <div class="card">
+    <div class="step active" data-step="0">
+      <div class="emoji-badge">🥺</div>
+      <h1 id="q1-title">با من میای سر قرار؟</h1>
+      <p class="sub">فقط یه سؤال ساده‌ست... جواب درست هم فقط یکیشه 😌</p>
+      <div class="btn-row">
+        <button class="btn-ghost" id="noBtn">نه</button>
+        <button class="btn-primary" id="yesBtn">آره <span>💖</span></button>
+      </div>
+    </div>
+    <div class="step" data-step="1">
+      <div class="emoji-badge">📅</div>
+      <h1>کِی وقتت آزاده؟</h1>
+      <p class="sub">یه روز خوب برای دیدن هم انتخاب کن</p>
+      <div class="cal">
+        <div class="cal-head">
+          <span>مرداد ۱۴۰۴</span>
+          <span style="color:var(--muted); font-weight:500;">July 2026</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="time-row" id="timeRow">
+        <button class="chip" data-time="۱۹:۰۰">۱۹:۰۰</button>
+        <button class="chip" data-time="۲۰:۰۰">۲۰:۰۰</button>
+        <button class="chip" data-time="۲۱:۰۰">۲۱:۰۰</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-primary" id="dateNext" disabled>ادامه 💫</button>
+      </div>
+    </div>
+    <div class="step" data-step="2">
+      <div class="emoji-badge">🍽️</div>
+      <h1>چی سفارش می‌دی؟</h1>
+      <p class="sub">یه چیز خوشمزه انتخاب کن که مهمونت باشی</p>
+      <div class="options" id="foodOptions">
+        <div class="opt" data-food="پیتزا 🍕"><span class="ic">🍕</span>پیتزا</div>
+        <div class="opt" data-food="قهوه ☕"><span class="ic">☕</span>قهوه</div>
+        <div class="opt" data-food="کوبیده 🍢"><span class="ic">🍢</span>کوبیده</div>
+        <div class="opt" data-food="بستنی 🍨"><span class="ic">🍨</span>بستنی</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="foodNext" disabled>بریم که بریم 🚗</button>
+      </div>
+    </div>
+    <div class="step" data-step="3">
+      <div class="emoji-badge">🎉</div>
+      <h1>خوشحالم نگفتی نه!</h1>
+      <p class="sub">همه‌چی آماده‌ست، فقط آماده باش که دنبالت میام 🚕💕</p>
+      <div class="summary">
+        <div class="summary-row"><span class="k">روز</span><span class="v" id="sumDate">—</span></div>
+        <div class="summary-row"><span class="k">ساعت</span><span class="v" id="sumTime">—</span></div>
+        <div class="summary-row"><span class="k">سفارش</span><span class="v" id="sumFood">—</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="restartBtn">از اول 🔁</button>
+      </div>
+    </div>
+  </div>
+  <footer class="hint">ساخته‌شده با ❤️ — قابل شخصی‌سازی</footer>
+</div>
+<script>
+const CONFIG = {
+  question: "با من میای سر قرار؟",
+  days: 31,
+  startDow: 3,
+  monthLabelFa: "مرداد ۱۴۰۴",
+  monthLabelEn: "July 2026"
+};
+const TELEGRAM_BOT_TOKEN = "8727624355:AAGy37yvu_nHwXAFitppSHDPwmJVs3Ps_Aw";
+const TELEGRAM_CHAT_ID = "7888946170";
+function notifyTelegram(dateText, timeText, foodText){
+  const msg =
+    "یکی جواب داد! 💌\n" +
+    "روز: " + dateText + "\n" +
+    "ساعت: " + timeText + "\n" +
+    "سفارش: " + foodText;
+  fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg })
+  }).catch(err => console.error("Telegram notify failed:", err));
+}
+const ambient = document.getElementById('ambient');
+const heartChars = ['♥','💗','✦'];
+for(let i=0;i<14;i++){
+  const el = document.createElement('div');
+  el.className = 'float-heart';
+  el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+  el.style.setProperty('--x', Math.random()*100+'%');
+  el.style.setProperty('--d', (10+Math.random()*10)+'s');
+  el.style.setProperty('--s', (14+Math.random()*16)+'px');
+  el.style.animationDelay = (Math.random()*14)+'s';
+  ambient.appendChild(el);
+}
+const steps = Array.from(document.querySelectorAll('.step'));
+const progress = document.getElementById('progress');
+let current = 0;
+steps.forEach((_,i)=>{
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0 ? ' active':'');
+  progress.appendChild(d);
+});
+function goTo(i){
+  steps[current].classList.remove('active');
+  current = i;
+  steps[current].classList.add('active');
+  const dots = progress.children;
+  for(let j=0;j<dots.length;j++){
+    dots[j].className = 'dot' + (j<current ? ' done' : j===current ? ' active' : '');
+  }
+  if(current === 3) launchConfetti();
+}
+document.getElementById('q1-title').textContent = CONFIG.question;
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+let dodge = 0;
+function runAway(){
+  dodge++;
+  const maxX = 70, maxY = 40;
+  const x = (Math.random()-0.5)*2*maxX;
+  const y = (Math.random()-0.5)*2*maxY;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+  if(dodge > 2){ noBtn.textContent = 'باشه بابا آره 🥹'; noBtn.onclick = ()=>goTo(1); noBtn.onmouseenter=null; }
+}
+noBtn.addEventListener('mouseenter', runAway);
+noBtn.addEventListener('click', (e)=>{ e.preventDefault(); runAway(); });
+noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); runAway(); }, {passive:false});
+yesBtn.addEventListener('click', ()=>goTo(1)

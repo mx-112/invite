@@ -319,6 +319,14 @@
   <footer class="hint" id="footerHint"></footer>
 </div>
 <script>
+window.addEventListener('error', function(e){
+  var b = document.createElement('div');
+  b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#c00;color:#fff;font-family:monospace;font-size:12px;padding:10px;white-space:pre-wrap;direction:ltr;text-align:left;';
+  b.textContent = 'JS ERROR: ' + e.message + ' (line ' + e.lineno + ', col ' + e.colno + ')';
+  document.body.appendChild(b);
+});
+</script>
+<script>
 var T = {
   q1title: "\u0628\u0627 \u0645\u0646 \u0645\u06CC\u0627\u06CC \u0633\u0631 \u0642\u0631\u0627\u0631\u061F",
   q1sub: "\u0641\u0642\u0637 \u06CC\u0647 \u0633\u0624\u0627\u0644 \u0633\u0627\u062F\u0647\u200C\u0633\u062A... \u062C\u0648\u0627\u0628 \u062F\u0631\u0633\u062A \u0647\u0645 \u0641\u0642\u0637 \u06CC\u06A9\u06CC\u0634\u0647 \uD83D\uDE0C",
@@ -451,116 +459,4 @@ function runAway(){
   if(dodge > 2){ noBtn.textContent = T.noRunsAway; noBtn.onclick = function(){ goTo(1); }; noBtn.onmouseenter=null; }
 }
 noBtn.addEventListener('mouseenter', runAway);
-noBtn.addEventListener('click', function(e){ e.preventDefault(); runAway(); });
-noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); runAway(); }, {passive:false});
-yesBtn.addEventListener('click', function(){ goTo(1); });
-
-const calGrid = document.getElementById('calGrid');
-T.dows.forEach(function(d){
-  const el = document.createElement('div');
-  el.className = 'cal-dow'; el.textContent = d;
-  calGrid.appendChild(el);
-});
-for(let i=0;i<CONFIG.startDow;i++){
-  const el = document.createElement('div');
-  el.className = 'cal-day empty';
-  calGrid.appendChild(el);
-}
-let pickedDate = null;
-for(let d=1; d<=CONFIG.days; d++){
-  const el = document.createElement('div');
-  el.className = 'cal-day';
-  el.textContent = d;
-  el.addEventListener('click', function(){
-    document.querySelectorAll('.cal-day.picked').forEach(function(x){ x.classList.remove('picked'); });
-    el.classList.add('picked');
-    pickedDate = d;
-    checkDateReady();
-  });
-  calGrid.appendChild(el);
-}
-let pickedTime = null;
-document.querySelectorAll('#timeRow .chip').forEach(function(chip){
-  chip.addEventListener('click', function(){
-    document.querySelectorAll('#timeRow .chip').forEach(function(c){ c.classList.remove('selected'); });
-    chip.classList.add('selected');
-    pickedTime = chip.dataset.time;
-    checkDateReady();
-  });
-});
-function checkDateReady(){
-  document.getElementById('dateNext').disabled = !(pickedDate && pickedTime);
-}
-document.getElementById('dateNext').addEventListener('click', function(){
-  document.getElementById('sumDate').textContent = pickedDate + ' ' + T.dayUnit;
-  document.getElementById('sumTime').textContent = pickedTime;
-  goTo(2);
-});
-
-let pickedFood = null;
-document.querySelectorAll('#foodOptions .opt').forEach(function(opt){
-  opt.addEventListener('click', function(){
-    document.querySelectorAll('#foodOptions .opt').forEach(function(o){ o.classList.remove('selected'); });
-    opt.classList.add('selected');
-    pickedFood = opt.dataset.food;
-    document.getElementById('foodNext').disabled = false;
-  });
-});
-document.getElementById('foodNext').addEventListener('click', function(){
-  document.getElementById('sumFood').textContent = pickedFood;
-  goTo(3);
-  notifyTelegram(
-    document.getElementById('sumDate').textContent,
-    document.getElementById('sumTime').textContent,
-    pickedFood
-  );
-});
-
-document.getElementById('restartBtn').addEventListener('click', function(){
-  location.reload();
-});
-
-const canvas = document.getElementById('confetti');
-const ctx = canvas.getContext('2d');
-function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
-resize(); addEventListener('resize', resize);
-
-function launchConfetti(){
-  const particles = [];
-  const colors = ['#FF3E7F','#FF8FAE','#E8B34D','#FFD3DE'];
-  for(let i=0;i<70;i++){
-    particles.push({
-      x: canvas.width/2,
-      y: canvas.height*0.35,
-      vx: (Math.random()-0.5)*11,
-      vy: (Math.random()-0.9)*11,
-      g: 0.28,
-      size: 4+Math.random()*5,
-      color: colors[Math.floor(Math.random()*colors.length)],
-      heart: Math.random() < 0.35,
-      rot: Math.random()*Math.PI,
-      vr: (Math.random()-0.5)*0.3,
-      life: 100+Math.random()*40
-    });
-  }
-  let frame = 0;
-  function drawHeart(p){
-    ctx.save();
-    ctx.translate(p.x,p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.font = p.size*2.2+'px sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('\u2665',0,0);
-    ctx.restore();
-  }
-  function tick(){
-    frame++;
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    let alive = false;
-    particles.forEach(function(p){
-      if(p.life <= 0) return;
-      alive = true;
-      p.vy += p.g;
-      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-  
+noB

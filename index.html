@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>یه سوال دارم ازت 💌</title>
+<title>&#1587;&#1608;&#1575;&#1604;</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -74,10 +74,6 @@
   }
   .dot.active{ width:26px; border-radius:6px; background: linear-gradient(90deg,var(--magenta),var(--pink-2)); }
   .dot.done{ background: var(--magenta); }
-  .dot.done::after{
-    content:"♥"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:7px; color:#fff; line-height:1;
-  }
   .card{
     background: var(--card);
     border-radius: var(--radius);
@@ -273,88 +269,144 @@
   <div class="progress" id="progress"></div>
   <div class="card">
     <div class="step active" data-step="0">
-      <div class="emoji-badge">🥺</div>
-      <h1 id="q1-title">با من میای سر قرار؟</h1>
-      <p class="sub">فقط یه سؤال ساده‌ست... جواب درست هم فقط یکیشه 😌</p>
+      <div class="emoji-badge">&#128557;</div>
+      <h1 id="q1-title"></h1>
+      <p class="sub" id="q1-sub"></p>
       <div class="btn-row">
-        <button class="btn-ghost" id="noBtn">نه</button>
-        <button class="btn-primary" id="yesBtn">آره <span>💖</span></button>
+        <button class="btn-ghost" id="noBtn"></button>
+        <button class="btn-primary" id="yesBtn"><span id="yesLabel"></span> <span>&#128150;</span></button>
       </div>
     </div>
     <div class="step" data-step="1">
-      <div class="emoji-badge">📅</div>
-      <h1>کِی وقتت آزاده؟</h1>
-      <p class="sub">یه روز خوب برای دیدن هم انتخاب کن</p>
+      <div class="emoji-badge">&#128197;</div>
+      <h1 id="q2-title"></h1>
+      <p class="sub" id="q2-sub"></p>
       <div class="cal">
         <div class="cal-head">
-          <span>مرداد ۱۴۰۴</span>
+          <span id="calMonthFa"></span>
           <span style="color:var(--muted); font-weight:500;">July 2026</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
-      <div class="time-row" id="timeRow">
-        <button class="chip" data-time="۱۹:۰۰">۱۹:۰۰</button>
-        <button class="chip" data-time="۲۰:۰۰">۲۰:۰۰</button>
-        <button class="chip" data-time="۲۱:۰۰">۲۱:۰۰</button>
-      </div>
+      <div class="time-row" id="timeRow"></div>
       <div class="btn-row" style="margin-top:16px;">
-        <button class="btn-primary" id="dateNext" disabled>ادامه 💫</button>
+        <button class="btn-primary" id="dateNext" disabled></button>
       </div>
     </div>
     <div class="step" data-step="2">
-      <div class="emoji-badge">🍽️</div>
-      <h1>چی سفارش می‌دی؟</h1>
-      <p class="sub">یه چیز خوشمزه انتخاب کن که مهمونت باشی</p>
-      <div class="options" id="foodOptions">
-        <div class="opt" data-food="پیتزا 🍕"><span class="ic">🍕</span>پیتزا</div>
-        <div class="opt" data-food="قهوه ☕"><span class="ic">☕</span>قهوه</div>
-        <div class="opt" data-food="کوبیده 🍢"><span class="ic">🍢</span>کوبیده</div>
-        <div class="opt" data-food="بستنی 🍨"><span class="ic">🍨</span>بستنی</div>
-      </div>
+      <div class="emoji-badge">&#127869;&#65039;</div>
+      <h1 id="q3-title"></h1>
+      <p class="sub" id="q3-sub"></p>
+      <div class="options" id="foodOptions"></div>
       <div class="btn-row">
-        <button class="btn-primary" id="foodNext" disabled>بریم که بریم 🚗</button>
+        <button class="btn-primary" id="foodNext" disabled></button>
       </div>
     </div>
     <div class="step" data-step="3">
-      <div class="emoji-badge">🎉</div>
-      <h1>خوشحالم نگفتی نه!</h1>
-      <p class="sub">همه‌چی آماده‌ست، فقط آماده باش که دنبالت میام 🚕💕</p>
+      <div class="emoji-badge">&#127881;</div>
+      <h1 id="q4-title"></h1>
+      <p class="sub" id="q4-sub"></p>
       <div class="summary">
-        <div class="summary-row"><span class="k">روز</span><span class="v" id="sumDate">—</span></div>
-        <div class="summary-row"><span class="k">ساعت</span><span class="v" id="sumTime">—</span></div>
-        <div class="summary-row"><span class="k">سفارش</span><span class="v" id="sumFood">—</span></div>
+        <div class="summary-row"><span class="k" id="lblDate"></span><span class="v" id="sumDate">&mdash;</span></div>
+        <div class="summary-row"><span class="k" id="lblTime"></span><span class="v" id="sumTime">&mdash;</span></div>
+        <div class="summary-row"><span class="k" id="lblFood"></span><span class="v" id="sumFood">&mdash;</span></div>
       </div>
       <div class="btn-row">
-        <button class="btn-primary" id="restartBtn">از اول 🔁</button>
+        <button class="btn-primary" id="restartBtn"></button>
       </div>
     </div>
   </div>
-  <footer class="hint">ساخته‌شده با ❤️ — قابل شخصی‌سازی</footer>
+  <footer class="hint" id="footerHint"></footer>
 </div>
 <script>
-const CONFIG = {
-  question: "با من میای سر قرار؟",
-  days: 31,
-  startDow: 3,
-  monthLabelFa: "مرداد ۱۴۰۴",
-  monthLabelEn: "July 2026"
+var T = {
+  q1title: "\u0628\u0627 \u0645\u0646 \u0645\u06CC\u0627\u06CC \u0633\u0631 \u0642\u0631\u0627\u0631\u061F",
+  q1sub: "\u0641\u0642\u0637 \u06CC\u0647 \u0633\u0624\u0627\u0644 \u0633\u0627\u062F\u0647\u200C\u0633\u062A... \u062C\u0648\u0627\u0628 \u062F\u0631\u0633\u062A \u0647\u0645 \u0641\u0642\u0637 \u06CC\u06A9\u06CC\u0634\u0647 \uD83D\uDE0C",
+  no: "\u0646\u0647",
+  yes: "\u0622\u0631\u0647",
+  noRunsAway: "\u0628\u0627\u0634\u0647 \u0628\u0627\u0628\u0627 \u0622\u0631\u0647 \uD83E\uDD79",
+  q2title: "\u06A9\u0650\u06CC \u0648\u0642\u062A\u062A \u0622\u0632\u0627\u062F\u0647\u061F",
+  q2sub: "\u06CC\u0647 \u0631\u0648\u0632 \u062E\u0648\u0628 \u0628\u0631\u0627\u06CC \u062F\u06CC\u062F\u0646 \u0647\u0645 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646",
+  monthFa: "\u0645\u0631\u062F\u0627\u062F \u06F1\u06F4\u06F0\u06F4",
+  dateNext: "\u0627\u062F\u0627\u0645\u0647 \uD83D\uDCAB",
+  q3title: "\u0686\u06CC \u0633\u0641\u0627\u0631\u0634 \u0645\u06CC\u200C\u062F\u06CC\u061F",
+  q3sub: "\u06CC\u0647 \u0686\u06CC\u0632 \u062E\u0648\u0634\u0645\u0632\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646 \u06A9\u0647 \u0645\u0647\u0645\u0648\u0646\u062A \u0628\u0627\u0634\u06CC",
+  foodNext: "\u0628\u0631\u06CC\u0645 \u06A9\u0647 \u0628\u0631\u06CC\u0645 \uD83D\uDE97",
+  q4title: "\u062E\u0648\u0634\u062D\u0627\u0644\u0645 \u0646\u06AF\u0641\u062A\u06CC \u0646\u0647!",
+  q4sub: "\u0647\u0645\u0647\u200C\u0686\u06CC \u0622\u0645\u0627\u062F\u0647\u200C\u0633\u062A\u060C \u0641\u0642\u0637 \u0622\u0645\u0627\u062F\u0647 \u0628\u0627\u0634 \u06A9\u0647 \u062F\u0646\u0628\u0627\u0644\u062A \u0645\u06CC\u0627\u0645 \uD83D\uDE95\uD83D\uDC95",
+  lblDate: "\u0631\u0648\u0632",
+  lblTime: "\u0633\u0627\u0639\u062A",
+  lblFood: "\u0633\u0641\u0627\u0631\u0634",
+  restart: "\u0627\u0632 \u0627\u0648\u0644 \uD83D\uDD01",
+  footer: "\u0633\u0627\u062E\u062A\u0647\u200C\u0634\u062F\u0647 \u0628\u0627 \u2764\uFE0F \u2014 \u0642\u0627\u0628\u0644 \u0634\u062E\u0635\u06CC\u200C\u0633\u0627\u0632\u06CC",
+  dows: ["\u06CC","\u062F","\u0633","\u0686","\u067E","\u062C","\u0634"],
+  foods: [
+    {emoji:"\uD83C\uDF55", label:"\u067E\u06CC\u062A\u0632\u0627"},
+    {emoji:"\u2615", label:"\u0642\u0647\u0648\u0647"},
+    {emoji:"\uD83C\uDF62", label:"\u06A9\u0648\u0628\u06CC\u062F\u0647"},
+    {emoji:"\uD83C\uDF68", label:"\u0628\u0633\u062A\u0646\u06CC"}
+  ],
+  times: ["\u06F1\u06F9:\u06F0\u06F0","\u06F2\u06F0:\u06F0\u06F0","\u06F2\u06F1:\u06F0\u06F0"],
+  dayUnit: "\u0645\u0631\u062F\u0627\u062F",
+  telegramMsg: "\u06CC\u06A9\u06CC \u062C\u0648\u0627\u0628 \u062F\u0627\u062F! \uD83D\uDC8C",
+  telegramDate: "\u0631\u0648\u0632:",
+  telegramTime: "\u0633\u0627\u0639\u062A:",
+  telegramFood: "\u0633\u0641\u0627\u0631\u0634:"
 };
+
+const CONFIG = { days: 31, startDow: 3 };
+
 const TELEGRAM_BOT_TOKEN = "8727624355:AAGy37yvu_nHwXAFitppSHDPwmJVs3Ps_Aw";
 const TELEGRAM_CHAT_ID = "7888946170";
+
 function notifyTelegram(dateText, timeText, foodText){
-  const msg =
-    "یکی جواب داد! 💌\n" +
-    "روز: " + dateText + "\n" +
-    "ساعت: " + timeText + "\n" +
-    "سفارش: " + foodText;
-  fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  const msg = T.telegramMsg + "\n" + T.telegramDate + " " + dateText + "\n" + T.telegramTime + " " + timeText + "\n" + T.telegramFood + " " + foodText;
+  fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg })
-  }).catch(err => console.error("Telegram notify failed:", err));
+  }).catch(function(err){ console.error("Telegram notify failed:", err); });
 }
+
+document.getElementById('q1-title').textContent = T.q1title;
+document.getElementById('q1-sub').textContent = T.q1sub;
+document.getElementById('noBtn').textContent = T.no;
+document.getElementById('yesLabel').textContent = T.yes;
+document.getElementById('q2-title').textContent = T.q2title;
+document.getElementById('q2-sub').textContent = T.q2sub;
+document.getElementById('calMonthFa').textContent = T.monthFa;
+document.getElementById('dateNext').textContent = T.dateNext;
+document.getElementById('q3-title').textContent = T.q3title;
+document.getElementById('q3-sub').textContent = T.q3sub;
+document.getElementById('foodNext').textContent = T.foodNext;
+document.getElementById('q4-title').textContent = T.q4title;
+document.getElementById('q4-sub').textContent = T.q4sub;
+document.getElementById('lblDate').textContent = T.lblDate;
+document.getElementById('lblTime').textContent = T.lblTime;
+document.getElementById('lblFood').textContent = T.lblFood;
+document.getElementById('restartBtn').textContent = T.restart;
+document.getElementById('footerHint').textContent = T.footer;
+
+const timeRow = document.getElementById('timeRow');
+T.times.forEach(function(t){
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.dataset.time = t;
+  b.textContent = t;
+  timeRow.appendChild(b);
+});
+
+const foodOptions = document.getElementById('foodOptions');
+T.foods.forEach(function(f){
+  const d = document.createElement('div');
+  d.className = 'opt';
+  d.dataset.food = f.label + ' ' + f.emoji;
+  d.innerHTML = '<span class="ic">' + f.emoji + '</span>' + f.label;
+  foodOptions.appendChild(d);
+});
+
 const ambient = document.getElementById('ambient');
-const heartChars = ['♥','💗','✦'];
+const heartChars = ['\u2665','\uD83D\uDC97','\u2726'];
 for(let i=0;i<14;i++){
   const el = document.createElement('div');
   el.className = 'float-heart';
@@ -365,14 +417,17 @@ for(let i=0;i<14;i++){
   el.style.animationDelay = (Math.random()*14)+'s';
   ambient.appendChild(el);
 }
+
 const steps = Array.from(document.querySelectorAll('.step'));
 const progress = document.getElementById('progress');
 let current = 0;
-steps.forEach((_,i)=>{
+
+steps.forEach(function(_, i){
   const d = document.createElement('div');
   d.className = 'dot' + (i===0 ? ' active':'');
   progress.appendChild(d);
 });
+
 function goTo(i){
   steps[current].classList.remove('active');
   current = i;
@@ -383,7 +438,7 @@ function goTo(i){
   }
   if(current === 3) launchConfetti();
 }
-document.getElementById('q1-title').textContent = CONFIG.question;
+
 const noBtn = document.getElementById('noBtn');
 const yesBtn = document.getElementById('yesBtn');
 let dodge = 0;
@@ -392,10 +447,120 @@ function runAway(){
   const maxX = 70, maxY = 40;
   const x = (Math.random()-0.5)*2*maxX;
   const y = (Math.random()-0.5)*2*maxY;
-  noBtn.style.transform = `translate(${x}px,${y}px)`;
-  if(dodge > 2){ noBtn.textContent = 'باشه بابا آره 🥹'; noBtn.onclick = ()=>goTo(1); noBtn.onmouseenter=null; }
+  noBtn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  if(dodge > 2){ noBtn.textContent = T.noRunsAway; noBtn.onclick = function(){ goTo(1); }; noBtn.onmouseenter=null; }
 }
 noBtn.addEventListener('mouseenter', runAway);
-noBtn.addEventListener('click', (e)=>{ e.preventDefault(); runAway(); });
-noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); runAway(); }, {passive:false});
-yesBtn.addEventListener('click', ()=>goTo(1)
+noBtn.addEventListener('click', function(e){ e.preventDefault(); runAway(); });
+noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); runAway(); }, {passive:false});
+yesBtn.addEventListener('click', function(){ goTo(1); });
+
+const calGrid = document.getElementById('calGrid');
+T.dows.forEach(function(d){
+  const el = document.createElement('div');
+  el.className = 'cal-dow'; el.textContent = d;
+  calGrid.appendChild(el);
+});
+for(let i=0;i<CONFIG.startDow;i++){
+  const el = document.createElement('div');
+  el.className = 'cal-day empty';
+  calGrid.appendChild(el);
+}
+let pickedDate = null;
+for(let d=1; d<=CONFIG.days; d++){
+  const el = document.createElement('div');
+  el.className = 'cal-day';
+  el.textContent = d;
+  el.addEventListener('click', function(){
+    document.querySelectorAll('.cal-day.picked').forEach(function(x){ x.classList.remove('picked'); });
+    el.classList.add('picked');
+    pickedDate = d;
+    checkDateReady();
+  });
+  calGrid.appendChild(el);
+}
+let pickedTime = null;
+document.querySelectorAll('#timeRow .chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('#timeRow .chip').forEach(function(c){ c.classList.remove('selected'); });
+    chip.classList.add('selected');
+    pickedTime = chip.dataset.time;
+    checkDateReady();
+  });
+});
+function checkDateReady(){
+  document.getElementById('dateNext').disabled = !(pickedDate && pickedTime);
+}
+document.getElementById('dateNext').addEventListener('click', function(){
+  document.getElementById('sumDate').textContent = pickedDate + ' ' + T.dayUnit;
+  document.getElementById('sumTime').textContent = pickedTime;
+  goTo(2);
+});
+
+let pickedFood = null;
+document.querySelectorAll('#foodOptions .opt').forEach(function(opt){
+  opt.addEventListener('click', function(){
+    document.querySelectorAll('#foodOptions .opt').forEach(function(o){ o.classList.remove('selected'); });
+    opt.classList.add('selected');
+    pickedFood = opt.dataset.food;
+    document.getElementById('foodNext').disabled = false;
+  });
+});
+document.getElementById('foodNext').addEventListener('click', function(){
+  document.getElementById('sumFood').textContent = pickedFood;
+  goTo(3);
+  notifyTelegram(
+    document.getElementById('sumDate').textContent,
+    document.getElementById('sumTime').textContent,
+    pickedFood
+  );
+});
+
+document.getElementById('restartBtn').addEventListener('click', function(){
+  location.reload();
+});
+
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+
+function launchConfetti(){
+  const particles = [];
+  const colors = ['#FF3E7F','#FF8FAE','#E8B34D','#FFD3DE'];
+  for(let i=0;i<70;i++){
+    particles.push({
+      x: canvas.width/2,
+      y: canvas.height*0.35,
+      vx: (Math.random()-0.5)*11,
+      vy: (Math.random()-0.9)*11,
+      g: 0.28,
+      size: 4+Math.random()*5,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      heart: Math.random() < 0.35,
+      rot: Math.random()*Math.PI,
+      vr: (Math.random()-0.5)*0.3,
+      life: 100+Math.random()*40
+    });
+  }
+  let frame = 0;
+  function drawHeart(p){
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.font = p.size*2.2+'px sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('\u2665',0,0);
+    ctx.restore();
+  }
+  function tick(){
+    frame++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    particles.forEach(function(p){
+      if(p.life <= 0) return;
+      alive = true;
+      p.vy += p.g;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+  
